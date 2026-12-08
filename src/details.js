@@ -1,5 +1,9 @@
 // One detailed paragraph per card, keyed by the card path.
 export const DETAILS = {
+  'worriee/uveworkflow':
+    'A portable AI coding workflow template (v9.0) that installs eight persona modes and a seven-layer memory system into a project. One-letter flags route work to the matching persona, memory files carry context across sessions, and the installer supports OpenCode, Claude Code, Kilo, Pi, Roo, Cline and Antigravity templates. It is MIT licensed and distributed as the Ultimate Vibe Experience.',
+  'worriee/pi-worrie':
+    'A personal agentic workflow for the Pi agent, built as a leaner take on uveworkflow. It ships Pi extensions for self-updating and persona skills, injects the embedded rules into every session so no workspace files are needed, and exposes the same single-letter flags. It is marked discontinued because the machine lacked RAM for local AI.',
   'sessions/.local/bin/dots.sh':
     'Runs once a day at 6 PM to back up your dotfiles. It copies the live configs from your home folder into the linux-dotfiles repo (including dconf keybinding dumps), then commits and pushes only when something actually changed. Every run prints a single summary line and appends it to dots.log.',
   'sessions/.local/bin/sessions.sh':

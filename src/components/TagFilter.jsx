@@ -1,14 +1,11 @@
 // The chip row. Clicking a tag filters the grid.
 
-function tagClass(tag, active, tagColors) {
-  if (active) {
-    if (tag === 'All') return 'border-raised bg-raised text-fg'
-    return `border-transparent ${tagColors[tag]}`
-  }
+function tagClass(active) {
+  if (active) return 'border-raised bg-raised text-fg'
   return 'border-border bg-surface text-muted hover:border-dim hover:text-fg'
 }
 
-function TagFilter({ tags, activeTag, onSelect, tagColors }) {
+function TagFilter({ tags, activeTag, onSelect }) {
   return (
     <div className="mt-4 flex flex-wrap gap-2">
       {tags.map((tag) => (
@@ -16,7 +13,7 @@ function TagFilter({ tags, activeTag, onSelect, tagColors }) {
           key={tag}
           type="button"
           onClick={() => onSelect(tag)}
-          className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${tagClass(tag, tag === activeTag, tagColors)}`}
+          className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${tagClass(tag === activeTag)}`}
         >
           {tag}
         </button>

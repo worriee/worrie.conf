@@ -5,6 +5,22 @@ export const BRANCH = 'main'
 
 export const CARDS = [
   {
+    name: 'uveworkflow',
+    path: 'worriee/uveworkflow',
+    url: 'https://github.com/worriee/uveworkflow',
+    tag: 'Automation',
+    pinned: true,
+    bullets: ['8 persona modes on one-letter flags', '7 memory layers plus archives', 'one-command installer, MIT licensed'],
+  },
+  {
+    name: 'pi-worrie',
+    path: 'worriee/pi-worrie',
+    url: 'https://github.com/worriee/pi-worrie',
+    tag: 'Automation',
+    pinned: true,
+    bullets: ['Pi extensions: updater and persona skills', 'same one-letter flags as uveworkflow', 'discontinued: not enough RAM'],
+  },
+  {
     name: 'dots.sh',
     path: 'sessions/.local/bin/dots.sh',
     tag: 'Automation',
@@ -181,7 +197,20 @@ export const CARDS = [
 ]
 
 // The chip row, "All" first.
-export const TAGS = ['All', 'Automation', 'System', 'Terminal', 'Desktop', 'Editors', 'Media', 'AI']
+export const TAGS = [
+  'All',
+  'Automation',
+  'System',
+  'Terminal',
+  'Desktop',
+  'Editors',
+  'Media',
+  'AI',
+  'Workflow',
+  'Shell',
+  'WM',
+  'Script',
+]
 
 // One Tailwind color pair per tag. "All" is styled separately in TagFilter.
 export const TAG_COLORS = {
@@ -192,14 +221,36 @@ export const TAG_COLORS = {
   Editors: 'bg-purple text-fg',
   Media: 'bg-yellow text-bg',
   AI: 'bg-red text-bg',
-  script: 'bg-raised text-muted',
+  Script: 'bg-raised text-muted',
+}
+
+// Category changes and extra labels that only a few cards need.
+const CARD_EXTRAS = {
+  'worriee/uveworkflow': { tag: 'Workflow', labels: ['AI'] },
+  'worriee/pi-worrie': { tag: 'Workflow', labels: ['AI'] },
+  'dotfiles/common/.bashrc': { labels: ['Workflow'] },
+  'dotfiles/common/.config/fish/config.fish': { labels: ['Workflow'] },
+  'dotfiles/common/.config/dms/settings.json': { tag: 'Shell' },
+  'dotfiles/common/.config/dms/firefox.css': { tag: 'Shell' },
+  'dotfiles/common/.config/dms/themes/gnomeAdwaita/theme.json': { tag: 'Shell' },
+  'dotfiles/common/.config/niri/config.kdl': { tag: 'WM' },
+  'dotfiles/common/.config/niri/dms/binds.kdl': { tag: 'WM' },
+  'dotfiles/common/.config/niri/dms/layout.kdl': { tag: 'WM' },
+}
+
+// The category a card uses in the filter row.
+export function cardTag(card) {
+  return CARD_EXTRAS[card.path]?.tag || card.tag
 }
 
 // Labels for one card: its category, plus "script" for shell scripts.
 export function cardLabels(card) {
+  const tag = cardTag(card)
   const labels = []
-  if (card.tag === 'Automation') labels.push('Automation')
+  if (tag === 'Automation') labels.push('Automation')
   if (card.path.endsWith('.sh')) labels.push('script')
-  if (labels.length === 0) labels.push(card.tag)
-  return labels
+  if (labels.length === 0) labels.push(tag)
+  const extra = CARD_EXTRAS[card.path]?.labels
+  if (extra) labels.push(...extra)
+  return [...new Set(labels)]
 }

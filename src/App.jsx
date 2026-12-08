@@ -1,6 +1,6 @@
-// Page layout: header, search, tags, count, grid, modal and footer.
+// Page layout: header, search, tags, grid, count, modal and footer.
 import { useState } from 'react'
-import { CARDS, TAGS, TAG_COLORS } from './data.js'
+import { CARDS, TAGS, cardLabels } from './data.js'
 import SearchBar from './components/SearchBar.jsx'
 import TagFilter from './components/TagFilter.jsx'
 import Card from './components/Card.jsx'
@@ -9,7 +9,11 @@ import Footer from './components/Footer.jsx'
 
 // True when a card fits the current search text and active tag.
 function matches(card, query, activeTag) {
-  if (activeTag !== 'All' && card.tag !== activeTag) {
+  if (activeTag === 'Scripts') {
+    if (!card.path.endsWith('.sh')) {
+      return false
+    }
+  } else if (activeTag !== 'All' && !cardLabels(card).includes(activeTag)) {
     return false
   }
 
@@ -18,7 +22,7 @@ function matches(card, query, activeTag) {
     return true
   }
 
-  const haystack = [card.name, card.path, card.tag, ...card.bullets].join(' ').toLowerCase()
+  const haystack = [card.name, card.path, ...cardLabels(card), ...card.bullets].join(' ').toLowerCase()
   return haystack.includes(text)
 }
 
@@ -37,11 +41,7 @@ function App() {
         </span>
 
         <SearchBar value={query} onChange={setQuery} />
-        <TagFilter tags={TAGS} activeTag={activeTag} onSelect={setActiveTag} tagColors={TAG_COLORS} />
-
-        <p className="mt-5 font-mono text-xs text-dim">
-          {visible.length} of {CARDS.length}
-        </p>
+        <TagFilter tags={TAGS} activeTag={activeTag} onSelect={setActiveTag} />
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5 sm:px-6">
@@ -57,6 +57,10 @@ function App() {
           </div>
         )}
       </main>
+
+      <p className="mx-auto w-full max-w-6xl px-4 pb-4 text-center font-mono text-xs text-dim sm:px-6">
+        {visible.length} of {CARDS.length}
+      </p>
 
       <Footer />
 

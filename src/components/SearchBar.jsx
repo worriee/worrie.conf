@@ -23,13 +23,13 @@ function SearchBar({ value, onChange }) {
     <div className="relative mt-6">
       <input
         ref={inputRef}
-        type="search"
+        type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        placeholder="Search configs, scripts, dotfiles..."
-        aria-label="Search configs, scripts, dotfiles..."
+        placeholder="Search configs, scripts..."
+        aria-label="Search configs, scripts..."
         className="w-full rounded-md border border-border bg-surface py-2.5 pl-4 pr-10 font-mono text-sm text-fg placeholder:text-dim focus:border-muted focus:outline-none"
       />
       {!value && !focused && (

@@ -2,9 +2,10 @@
 import { useEffect } from 'react'
 import { REPO_URL, BRANCH, cardLabels } from '../data.js'
 import { DETAILS } from '../details.js'
+import topRight from '../assets/top-right.png'
 
 function CardModal({ card, onClose }) {
-  const viewUrl = `${REPO_URL}/blob/${BRANCH}/conf/${encodeURI(card.path)}`
+  const viewUrl = card.url || `${REPO_URL}/blob/${BRANCH}/conf/${encodeURI(card.path)}`
 
   useEffect(() => {
     function handleKeyDown(event) {
@@ -67,9 +68,10 @@ function CardModal({ card, onClose }) {
           href={viewUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-5 inline-block font-mono text-xs text-dim transition-colors hover:text-fg"
+          className="mt-5 inline-flex items-center gap-1 font-mono text-xs text-dim transition-colors hover:text-fg"
         >
           view on github
+          <img src={topRight} alt="" aria-hidden="true" className="h-3 w-3 invert opacity-70" />
         </a>
       </div>
     </div>

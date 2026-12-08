@@ -1,9 +1,11 @@
-// One config card: name, bullets, labels and a View link to GitHub.
+// One config card: name, bullets, labels, a maximize hint and a View link.
 import { REPO_URL, BRANCH, cardLabels } from '../data.js'
 import topRight from '../assets/top-right.png'
+import maximize from '../assets/maximize.png'
+import pin from '../assets/pin.png'
 
 function Card({ card, onOpen }) {
-  const viewUrl = `${REPO_URL}/blob/${BRANCH}/conf/${encodeURI(card.path)}`
+  const viewUrl = card.url || `${REPO_URL}/blob/${BRANCH}/conf/${encodeURI(card.path)}`
 
   function handleKeyDown(event) {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -20,9 +22,29 @@ function Card({ card, onOpen }) {
       onKeyDown={handleKeyDown}
       className="group flex min-h-[184px] cursor-pointer flex-col gap-2 rounded-lg border border-border bg-surface p-4 text-left transition-colors hover:border-dim focus:outline-none focus-visible:border-muted"
     >
-      <h2 className="truncate font-mono text-sm text-fg" title={card.name}>
-        {card.name}
-      </h2>
+      <div className="flex items-start justify-between gap-2">
+        <h2 className="truncate font-mono text-sm text-fg" title={card.name}>
+          {card.name}
+        </h2>
+        <div className="flex shrink-0 items-start gap-1.5">
+          {card.pinned && (
+            <img
+              src={pin}
+              alt=""
+              aria-hidden="true"
+              title="pinned"
+              className="mt-0.5 h-3.5 w-3.5 invert"
+            />
+          )}
+          <img
+            src={maximize}
+            alt=""
+            aria-hidden="true"
+            title="maximize"
+            className="mt-0.5 h-3.5 w-3.5 invert opacity-50 transition-opacity group-hover:opacity-100"
+          />
+        </div>
+      </div>
       <ul className="flex-1 space-y-1 py-1">
         {card.bullets.map((bullet) => (
           <li key={bullet} className="flex gap-2 text-[13px] leading-snug text-muted">
@@ -51,13 +73,13 @@ function Card({ card, onOpen }) {
           className="flex items-center gap-1 font-mono text-xs text-dim transition-colors hover:text-fg"
           title={`view ${card.path} on github`}
         >
+          View
           <img
             src={topRight}
             alt=""
             aria-hidden="true"
             className="h-3 w-3 invert opacity-70 transition-opacity group-hover:opacity-100"
           />
-          View
         </a>
       </div>
     </article>
