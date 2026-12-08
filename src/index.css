@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #1D2021;
+  --color-surface: #282828;
+  --color-raised: #3C3836;
+  --color-border: #3C3836;
+  --color-fg: #EBDBB2;
+  --color-muted: #A89984;
+  --color-dim: #928374;
+  --color-yellow: #FABD2F;
+  --color-orange: #D65D0E;
+  --color-green: #B8BB26;
+  --color-aqua: #83A598;
+  --color-blue: #458588;
+  --color-purple: #B16286;
+  --color-red: #FB4934;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    margin: 0;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-bg);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-raised) var(--color-bg);
+  }
+}

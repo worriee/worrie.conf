@@ -1,0 +1,30 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "audioFx": {
+      "repo": "https://github.com/satoshoe-dev/dms-audiofx",
+      "commit": "34ec81b3551d2542eb631d496c8d19da6122a030"
+    },
+    "dankKDEConnect": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankKDEConnect",
+      "commit": "f1a7714d97cca1da09d08ab488499a8d8a23794c"
+    },
+    "githubNotifier": {
+      "repo": "https://github.com/psyreactor/dms-githubNotifier",
+      "commit": "24ce96bc73d08ae60261a0fbe6370d10ac62221a"
+    },
+    "modernClock": {
+      "repo": "https://github.com/beefsizzle/ModernClockDMS",
+      "commit": "0d11d9fb560547a2589d59e456598f7c94847bae"
+    },
+    "screenRecorder": {
+      "repo": "https://github.com/arqueon/dms-screen-recorder",
+      "commit": "2778a261045b317df3f8b0f133ddea039e9d714a"
+    },
+    "wallpaperCarousel": {
+      "repo": "https://github.com/motor-dev/wallpaperCarousel",
+      "commit": "0ed803b40736359d3b32aa9cd3aaf342b3695759"
+    }
+  }
+}

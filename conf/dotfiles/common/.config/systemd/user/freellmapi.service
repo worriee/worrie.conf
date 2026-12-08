@@ -1,0 +1,14 @@
+[Unit]
+Description=FreeLLMAPI Local Router
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/julry/freellmapi
+EnvironmentFile=/home/julry/freellmapi/.env
+ExecStart=/home/julry/.config/nvm/versions/node/v24.21.0/bin/node server/dist/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
