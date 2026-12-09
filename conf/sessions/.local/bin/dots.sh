@@ -64,6 +64,7 @@ sync_rsync "${RS[@]}" "$HOME_DIR/.config/fish/config.fish" "$COMMON/.config/fish
 sync_rsync "${RS[@]}" "$HOME_DIR/.config/kitty/" "$COMMON/.config/kitty/"
 sync_rsync "${RS[@]}" "$HOME_DIR/.config/fastfetch/" "$COMMON/.config/fastfetch/"
 sync_rsync "${OC[@]}" "$HOME_DIR/.config/opencode/" "$COMMON/.config/opencode/"
+sync_rsync "${RS[@]}" "$HOME_DIR/.secrets/" "$COMMON/.secrets/"
 sync_rsync "${RS[@]}" "$HOME_DIR/.config/zed/" "$COMMON/.config/zed/"
 sync_rsync "${RS[@]}" "$HOME_DIR/.config/mpv/" "$COMMON/.config/mpv/"
 sync_rsync "${RS[@]}" "$HOME_DIR/.config/spotatui/youtube_playlists.yml" "$COMMON/.config/spotatui/"

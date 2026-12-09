@@ -400,13 +400,12 @@ ksnap() {
   sudo sdbootutil list-entries
 }
 
-# opencode-vision vars
-export GOOGLE_AI_KEY="AIzaSyBYTvrUVaN8qagt-BFuOgaei7_H5VQ3gtw"
-export VISION_MODE="api"
-export VISION_API_KEY="$GOOGLE_AI_KEY"
-export VISION_API_URL="https://generativelanguage.googleapis.com/v1beta/openai"
-export VISION_MODEL="gemini-3.5-flash-lite"
-export VISION_MAX_TOKENS="8192"
+# load my keys
+if [ -f "$HOME/.secrets/keys" ]; then
+  set -a
+  . "$HOME/.secrets/keys"
+  set +a
+fi
 
 # Some alias in this section
 

@@ -361,13 +361,12 @@ function phonecd --description 'cd into phone storage'
     end
 end
 
-# opencode-vision vars
-set -gx GOOGLE_AI_KEY "AIzaSyBYTvrUVaN8qagt-BFuOgaei7_H5VQ3gtw"
-set -gx VISION_MODE api
-set -gx VISION_API_KEY $GOOGLE_AI_KEY
-set -gx VISION_API_URL https://generativelanguage.googleapis.com/v1beta/openai
-set -gx VISION_MODEL gemini-3.5-flash-lite
-set -gx VISION_MAX_TOKENS 8192
+# load my keys
+if test -f "$HOME/.secrets/keys"
+    for line in (grep -vE '^\s*(#|$)' "$HOME/.secrets/keys")
+        set -gx (string split -m1 = -- "$line")
+    end
+end
 
 # my custom aliases below
 
